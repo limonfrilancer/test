@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সাধারণ Anime App (Fixed)</title>
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0f111a;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: #1a1d29;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .video-wrapper {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+        }
+        .info-section {
+            padding: 20px;
+        }
+        .info-section h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #ffdd53;
+        }
+        .info-section p {
+            font-size: 0.9rem;
+            color: #a0a5b5;
+        }
+        .status-badge {
+            display: inline-block;
+            background: #22c55e;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="video-wrapper">
+            <video id="player" playsinline controls crossorigin="anonymous" preload="auto">
+                <source src="http://yaichi-anime.ddns.net:8080/video/25468?hash=fb2221&quality=1080" type="video/mp4" />
+                তোমার ব্রাউজারটি এই ভিডিও প্লেয়ার সাপোর্ট করছে না।
+            </video>
+        </div>
+
+        <div class="info-section">
+            <h1>সাধারণ Anime App (Testing Mode)</h1>
+            <p>টেলিগ্রাম ফ্রি স্টোরেজ সার্ভার থেকে সরাসরি ১০৮০p কোয়ালিটিতে স্ট্রিম হচ্ছে।</p>
+            <span class="status-badge">Streaming Live</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
+    <script>
+        // প্লেয়ার কনফিগারেশন
+        const player = new Plyr('#player', {
+            controls: ['play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'settings', 'fullscreen'],
+            ratio: '16:9',
+            blankVideo: 'https://cdn.plyr.io/static/blank.mp4'
+        });
+
+        // যদি ব্রাউজার কোনো কারণে অটো-লোড ব্লক করে, তবে প্লে বাটনে চাপ দিলে যেন ফোর্স লোড হয়
+        player.on('play', event => {
+            const videoElement = document.getElementById('player');
+            if (videoElement.readyState === 0) {
+                videoElement.load();
+                videoElement.play();
+            }
+        });
+    </script>
+</body>
+</html>
